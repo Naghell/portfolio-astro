@@ -182,7 +182,7 @@ export const meta: Record<Lang, Record<string, { title: string; description: str
     "/": {
       title: "Home",
       description:
-        "Renzo Luis Battaglino - Full Stack Developer from Córdoba, Argentina, specialized in TypeScript, Next.js and Node.js. Fintech at Lannis, and the builder of Habita, software for real estate agencies.",
+        "Renzo Luis Battaglino - Full Stack Developer from Córdoba, Argentina, specialized in TypeScript, Next.js and Node.js. Builder of Habita, software for real estate agencies, and previously in fintech at Lannis.",
     },
     "/about": {
       title: "About me",
@@ -192,7 +192,7 @@ export const meta: Record<Lang, Record<string, { title: string; description: str
     "/experience": {
       title: "Work experience",
       description:
-        "Full Stack Developer at Lannis (fintech: tax settlement and e-invoicing) and previously at Edison. Next.js, Node.js, NestJS, Prisma and PostgreSQL.",
+        "Full Stack Developer, previously at Lannis (fintech: tax settlement and e-invoicing) and Edison. Next.js, Node.js, NestJS, Prisma and PostgreSQL.",
     },
     "/projects": {
       title: "Projects",
@@ -214,7 +214,7 @@ export const meta: Record<Lang, Record<string, { title: string; description: str
     "/": {
       title: "Inicio",
       description:
-        "Renzo Luis Battaglino - Desarrollador Full Stack de Córdoba, Argentina, especializado en TypeScript, Next.js y Node.js. Fintech en Lannis, y creador de Habita, software para inmobiliarias.",
+        "Renzo Luis Battaglino - Desarrollador Full Stack de Córdoba, Argentina, especializado en TypeScript, Next.js y Node.js. Creador de Habita, software para inmobiliarias, y antes en fintech en Lannis.",
     },
     "/about": {
       title: "Sobre mí",
@@ -224,7 +224,7 @@ export const meta: Record<Lang, Record<string, { title: string; description: str
     "/experience": {
       title: "Experiencia laboral",
       description:
-        "Desarrollador Full Stack en Lannis (fintech: liquidación de impuestos y facturación electrónica) y antes en Edison. Next.js, Node.js, NestJS, Prisma y PostgreSQL.",
+        "Desarrollador Full Stack, antes en Lannis (fintech: liquidación de impuestos y facturación electrónica) y en Edison. Next.js, Node.js, NestJS, Prisma y PostgreSQL.",
     },
     "/projects": {
       title: "Proyectos",

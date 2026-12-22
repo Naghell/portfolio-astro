@@ -17,30 +17,38 @@ const { chromium } = await import(process.env.PLAYWRIGHT_PATH ?? "playwright");
 const esc = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// Contact details become real links, which parsers and recruiters can follow.
+const link = (x) =>
+  x.includes("@") ? `<a href="mailto:${esc(x)}">${esc(x)}</a>`
+  : /^[\w.-]+\.[a-z]+(\/\S*)?$/.test(x) ? `<a href="https://${esc(x)}">${esc(x)}</a>`
+  : esc(x);
+
 // Single column, real headings, real lists, no tables and no text boxes:
 // the layout rules ATS and document parsers actually depend on.
 const css = `
-  @page { size: A4; margin: 14mm 15mm; }
+  @page { size: A4; margin: 12mm 14mm; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     font-size: 10pt;
-    line-height: 1.45;
+    line-height: 1.42;
     color: #16151c;
   }
   a { color: #5b21b6; text-decoration: none; }
-  h1 { font-size: 20pt; margin: 0; letter-spacing: -0.01em; }
+  h1 { font-size: 20pt; margin: 0; letter-spacing: 0; }
   .role { font-size: 11.5pt; color: #5b21b6; font-weight: 600; margin: 2pt 0 0; }
   .meta { margin: 4pt 0 0; color: #45424f; }
   .meta span { white-space: nowrap; }
   h2 {
-    font-size: 10pt; text-transform: uppercase; letter-spacing: 0.08em;
-    color: #5b21b6; margin: 15pt 0 5pt; padding-bottom: 2pt;
+    font-size: 10pt; text-transform: uppercase; letter-spacing: 0;
+    color: #5b21b6; margin: 11pt 0 4pt; padding-bottom: 2pt;
     border-bottom: 0.7pt solid #d9d5e6;
   }
   h3 { font-size: 11pt; margin: 0; }
-  .job { margin-top: 9pt; page-break-inside: avoid; }
+  .job { margin-top: 9pt; }
+  .job-head, .blurb, h2 { break-after: avoid; }
+  li, .proj { break-inside: avoid; }
   .job:first-of-type { margin-top: 0; }
   .job-head { display: flex; justify-content: space-between; gap: 10pt; align-items: baseline; }
   .company { color: #45424f; font-weight: 600; }
@@ -66,7 +74,7 @@ function render(lang) {
     contact.github,
     contact.x,
   ]
-    .map((x) => `<span>${esc(x)}</span>`)
+    .map((x) => `<span>${link(x)}</span>`)
     .join(" &nbsp;·&nbsp; ");
 
   return `<!doctype html>
@@ -123,7 +131,7 @@ function render(lang) {
 }
 
 mkdirSync("public/cv", { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 
 for (const [lang, file] of [
   ["en", "renzo-battaglino-cv.pdf"],
