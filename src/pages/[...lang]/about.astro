@@ -13,59 +13,50 @@ const t = useTranslations(lang);
 const about = aboutData(lang);
 
 const facts = [
-  { label: t("about.name"), value: about.personalInfo.name },
-  { label: t("about.location"), value: about.personalInfo.location },
-  { label: t("about.occupation"), value: about.personalInfo.occupation },
-  { label: t("about.education"), value: about.personalInfo.education },
-  { label: t("about.languages"), value: about.personalInfo.languages },
+  { label: t("about.location"), value: about.location },
+  { label: t("about.education"), value: about.education },
+  { label: t("about.languages"), value: about.languages },
 ];
+const text = "max-w-[65ch] text-pretty leading-relaxed text-content-secondary";
 ---
 
 <Layout lang={lang} path="/about">
-  <main id="main" class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-    <PageHeader title={t("nav.about")} />
+  <PageHeader title={t("nav.about")} />
 
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-      <div class="grid gap-4">
-        <section class={CARD}>
-          <h2 class={`${CARD_TITLE} mb-3`}>{t("about.personal")}</h2>
-          <dl class="space-y-2 text-content-secondary">
-            {
-              facts.map(({ label, value }) => (
-                <div class="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
-                  <dt class="shrink-0 font-semibold text-content-primary">{label}:</dt>
-                  <dd class="text-pretty leading-relaxed">{value}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </section>
-        <section class={CARD}>
-          <h2 class={`${CARD_TITLE} mb-3`}>{t("about.summary")}</h2>
-          <p class="max-w-[65ch] text-pretty leading-relaxed text-content-secondary">
-            {about.professionalSummary}
-          </p>
-        </section>
-      </div>
-      <section class={CARD}>
-        <h2 class={`${CARD_TITLE} mb-3`}>{t("about.journey")}</h2>
-        <p class="max-w-[65ch] text-pretty leading-relaxed text-content-secondary">
-          {about.journey}
-        </p>
-      </section>
-      <section class={`${CARD} md:col-span-2`}>
-        <h2 class={`${CARD_TITLE} mb-3`}>{t("about.interests")}</h2>
-        <ul class="grid grid-cols-2 gap-3 text-content-secondary sm:grid-cols-4">
-          {
-            about.interests.map((interest) => (
-              <li class="flex items-center gap-2">
-                <interest.icon aria-hidden="true" className="size-5 shrink-0 text-content-accent" />
-                <span class="text-pretty">{interest.name}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-    </div>
-  </main>
+  <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
+    <section class={CARD}>
+      <h2 class={`${CARD_TITLE} mb-3`}>{t("about.journey")}</h2>
+      <p class={text}>{about.journey}</p>
+    </section>
+    <section class={CARD}>
+      <h2 class={`${CARD_TITLE} mb-3`}>{t("about.work")}</h2>
+      <p class={text}>{about.work}</p>
+    </section>
+    <section class={CARD}>
+      <h2 class={`${CARD_TITLE} mb-3`}>{t("about.interests")}</h2>
+      <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3 text-content-secondary">
+        {
+          about.interests.map((interest) => (
+            <li class="flex items-center gap-2">
+              <interest.icon aria-hidden="true" className="size-5 shrink-0 text-content-accent" />
+              <span class="min-w-0 text-pretty">{interest.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <section class={CARD}>
+      <h2 class={`${CARD_TITLE} mb-3`}>{t("about.facts")}</h2>
+      <dl class="space-y-2 text-content-secondary">
+        {
+          facts.map(({ label, value }) => (
+            <div class="flex flex-col gap-0.5 sm:flex-row sm:gap-2">
+              <dt class="shrink-0 font-semibold text-content-primary">{label}:</dt>
+              <dd class="min-w-0 text-pretty leading-relaxed">{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </div>
 </Layout>

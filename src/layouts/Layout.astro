@@ -3,7 +3,10 @@ import { ViewTransitions } from "astro:transitions";
 import "@fontsource-variable/inter";
 import "../styles/theme.css";
 import TopBar from "../components/TopBar.astro";
+import Footer from "../components/Footer.astro";
 import {
+  EMAIL,
+  SOCIAL,
   LANGS,
   DEFAULT_LANG,
   localizePath,
@@ -23,6 +26,8 @@ interface Props {
   description?: string;
   image?: string;
   type?: "website" | "article";
+  /** For the error page: no canonical, no alternates, not indexed. */
+  noindex?: boolean;
 }
 
 const {
@@ -33,6 +38,7 @@ const {
   description: descriptionOverride,
   image = "/og.png",
   type = "website",
+  noindex = false,
 } = Astro.props;
 
 const t = useTranslations(lang);
@@ -59,22 +65,19 @@ const personSchema = {
   url: Astro.site?.href,
   image: ogImage.href,
   jobTitle: t("site.role"),
-  email: "mailto:renzo@battaglino.dev",
+  email: `mailto:${EMAIL}`,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Córdoba",
     addressCountry: "AR",
   },
   worksFor: { "@type": "Organization", name: "Habita", url: "https://habita.ar" },
-  alumniOf: [
-    { "@type": "CollegeOrUniversity", name: "Universidad Tecnológica Nacional - FRC" },
-    { "@type": "EducationalOrganization", name: "SoyHenry Bootcamp" },
-  ],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Tecnológica Nacional - FRC" },
   knowsAbout: [
     "TypeScript", "React", "Next.js", "Astro", "Node.js", "NestJS",
     "Prisma", "PostgreSQL", "Redis", "Docker", "AWS",
   ],
-  sameAs: ["https://github.com/Naghell", "https://linkedin.com/in/renzobxt", "https://x.com/ren_tsx"],
+  sameAs: Object.values(SOCIAL),
 };
 ---
 
@@ -104,19 +107,18 @@ const personSchema = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Renzo Luis Battaglino" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <link rel="canonical" href={canonical} />
-
+    <meta name="robots" content={noindex ? "noindex" : "index, follow, max-image-preview:large"} />
     {
-      LANGS.map((l) => (
-        <link rel="alternate" hreflang={l} href={new URL(paths[l], Astro.site)} />
-      ))
+      !noindex && (
+        <>
+          <link rel="canonical" href={canonical} />
+          {LANGS.map((l) => (
+            <link rel="alternate" hreflang={l} href={new URL(paths[l], Astro.site)} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={new URL(paths[DEFAULT_LANG], Astro.site)} />
+        </>
+      )
     }
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={new URL(paths[DEFAULT_LANG], Astro.site)}
-    />
 
     <!-- Open Graph -->
     <meta property="og:type" content={type} />
@@ -156,15 +158,18 @@ const personSchema = {
   </head>
 
   <body
-    class="min-h-screen bg-page text-content-primary antialiased [text-box:trim-both_cap_alphabetic]"
+    class="flex min-h-screen flex-col bg-page text-content-primary antialiased [text-box:trim-both_cap_alphabetic]"
   >
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-page focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-content-primary focus-ring"
       >{t("nav.skip")}</a
     >
-    <TopBar lang={lang} paths={paths} isHome={path === "/"} />
-    <slot />
+    <TopBar lang={lang} path={path} paths={paths} />
+    <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-4 pb-6 pt-1 sm:px-6 md:py-12">
+      <slot />
+    </main>
+    <Footer lang={lang} path={path} />
   </body>
 </html>
 

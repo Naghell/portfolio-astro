@@ -1,0 +1,41 @@
+---
+import { useTranslations, type Lang } from "../i18n/ui";
+
+/** Real links, so Cmd-click and "open in new tab" keep working. */
+interface Props {
+  lang: Lang;
+  /** Resolved URL of this page in each language. */
+  paths: Record<Lang, string>;
+  /** Spell the languages out instead of using their codes. */
+  full?: boolean;
+}
+const { lang, paths, full } = Astro.props;
+const t = useTranslations(lang);
+const langs = [
+  { code: "en", name: "English" },
+  { code: "es", name: "Español" },
+] as const;
+---
+<ul class="flex overflow-hidden rounded-lg bg-surface" aria-label={t("controls.language")}>
+  {
+    langs.map(({ code, name }) => (
+      <li class="flex flex-1">
+        <a
+          href={paths[code]}
+          hreflang={code}
+          lang={code}
+          aria-current={lang === code ? "true" : undefined}
+          class:list={[
+            "flex min-h-11 min-w-11 flex-1 items-center justify-center px-2 font-semibold transition-colors duration-150",
+            full ? "text-sm" : "text-xs",
+            lang === code
+              ? "bg-accent-fill text-accent-on focus-ring-on-accent"
+              : "text-content-secondary hover:text-content-primary focus-ring-inset",
+          ]}
+        >
+          {full ? name : code.toUpperCase()}
+        </a>
+      </li>
+    ))
+  }
+</ul>

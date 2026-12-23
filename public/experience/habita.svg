@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="t">
+  <title id="t">Habita</title>
+  <rect width="1000" height="1000" rx="219" fill="#b45309"/>
+  <g transform="translate(500 500) scale(.861) translate(-366.5 -440)">
+    <path fill="#fff" d="M28 800 293 80h112L156 800ZM571 800 323 80h118l264 720ZM185 416h363v104H185ZM266.5 800V680a100 100 0 0 1 200 0V800Z"/>
+  </g>
+</svg>

@@ -47,6 +47,16 @@ html {
   scrollbar-gutter: stable;
 }
 
+/* The mobile menu is a modal <dialog>: the page behind it must not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Inherited: with the text at 200 % a long word wraps instead of widening the page. */
+body {
+  overflow-wrap: break-word;
+}
+
 /* One shorthand, so width, style and colour land together. Split `outline-*`
    utilities lose the width and colour back to the UA's own `outline` shorthand. */
 .focus-ring:focus-visible {
@@ -54,15 +64,45 @@ html {
   outline-offset: 2px;
 }
 
-/* On the filled contact tile the violet ring would vanish; use the tile's own ink. */
-.focus-ring-light:focus-visible {
-  outline: 2px solid var(--on-accent);
-  outline-offset: 3px;
-}
-
 .focus-ring-inset:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
+}
+
+/* On an accent fill the violet ring would vanish. White does the job, drawn inside the
+   fill: outside it would be white on an almost white page. */
+.focus-ring-on-accent:focus-visible {
+  outline: 2px solid var(--on-accent);
+  outline-offset: -4px;
+}
+
+/* A tile's action link covers the whole tile, so its name stays short and the ring goes
+   around the tile. The tile is `relative`; other links inside it need `relative z-10`. */
+.stretched-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+}
+.stretched-link:focus-visible {
+  outline: none;
+}
+.stretched-link:focus-visible::after {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.bg-accent-fill > .stretched-link:focus-visible::after {
+  outline-color: var(--on-accent);
+  outline-offset: -6px;
+}
+
+/* Page changes cross-fade by default; the browser does not drop that on its own. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 /* better-ui: a theme flip repaints color, background, border and shadow at once.

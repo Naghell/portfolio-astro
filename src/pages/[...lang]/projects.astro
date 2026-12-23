@@ -1,91 +1,105 @@
 ---
-import { Image } from "astro:assets";
-import { FaGithub, FaArrowUpRightFromSquare } from "react-icons/fa6";
 import Layout from "../../layouts/Layout.astro";
 import PageHeader from "../../components/PageHeader.astro";
+import Chips from "../../components/Chips.astro";
+import Points from "../../components/Points.astro";
+import SiteButton from "../../components/SiteButton.astro";
 import { langPaths } from "../../i18n/paths";
 import { toLang, useTranslations } from "../../i18n/ui";
-import { projects } from "../../utils/projects";
-import { CARD, CARD_TITLE, CHIP, BUTTON, FOCUS } from "../../styles/ui";
+import { project } from "../../utils/projects";
+import { CARD, CARD_TITLE, SHOT } from "../../styles/ui";
 
 export const getStaticPaths = langPaths;
 
 const lang = toLang(Astro.params.lang);
 const t = useTranslations(lang);
-const items = projects(lang);
+const habita = project("habita", lang);
+const barrito = project("barrito", lang);
+const reborn = project("reborn", lang);
+
+const text = "text-pretty leading-relaxed text-content-secondary";
+const caption = "mt-3 text-sm text-content-secondary";
 ---
 
 <Layout lang={lang} path="/projects">
-  <main id="main" class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-    <PageHeader title={t("nav.projects")} />
+  <PageHeader title={t("nav.projects")} />
 
-    <ul class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {
-        items.map((project, i) => (
-          <li
-            class={`${CARD} flex flex-col gap-4 ${
-              project.size === "full"
-                ? "md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1.25fr_1fr] lg:gap-6"
-                : project.size === "wide"
-                  ? "md:col-span-2 lg:grid lg:grid-cols-[1fr_1.1fr] lg:gap-5"
-                  : ""
-            }`}
-          >
-            <Image
-              src={project.imageUrl}
-              alt=""
-              width={project.size ? 900 : 500}
-              height={project.size ? 560 : 300}
-              loading={i === 0 ? "eager" : "lazy"}
-              class={`${project.size === "wide" ? "aspect-[16/10] object-top lg:aspect-[43/46] lg:self-center" : project.size ? "aspect-[16/10] object-left-top" : "h-44"} w-full rounded-lg object-cover outline outline-1 -outline-offset-1 outline-image`}
+  <ul class="grid grid-cols-1 gap-3 md:gap-4 lg:grid-cols-3">
+    <li class={`${CARD} grid grid-cols-1 gap-x-10 gap-y-4 lg:col-span-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]`}>
+      <div class="flex flex-col items-start gap-4">
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight text-content-primary">{habita.title}</h2>
+          <p class={`${text} mt-2`}>{habita.description}</p>
+        </div>
+        <SiteButton url={habita.url} />
+      </div>
+      <Points items={habita.points} />
+      <Chips items={habita.technologies} class="flex lg:col-span-2" />
+
+      <!-- Each slot shows the capture that reads best at its width. The app montage has a
+           transparent background, so one file serves both themes and needs no outline. -->
+      <div class="mt-2 grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,783fr)_minmax(0,249fr)] lg:col-span-2">
+        <figure>
+          <picture>
+            <source media="(min-width: 768px)" srcset="/projects/habita-producto.avif" width="1566" height="986" />
+            <img
+              src="/projects/habita-producto-celular.avif"
+              alt={t("projects.habita.appAlt")}
+              width="780"
+              height="858"
+              class="h-auto w-full"
             />
-            <div class="flex flex-1 flex-col gap-3">
-            <h2 class={CARD_TITLE}>{project.title}</h2>
-            <p class="flex-1 text-pretty leading-relaxed text-content-secondary">
-              {project.description}
-            </p>
+          </picture>
+          <figcaption class={caption}>{t("projects.habita.appCaption")}</figcaption>
+        </figure>
+        <figure>
+          <picture>
+            <source media="(min-width: 768px)" srcset="/projects/habita-portada-celular-entera.avif" width="498" height="1009" />
+            <img
+              src="/projects/habita-portada.avif"
+              alt={t("projects.habita.siteAlt")}
+              width="1366"
+              height="854"
+              loading="lazy"
+              class={SHOT}
+            />
+          </picture>
+          <figcaption class={caption}>{t("projects.habita.siteCaption")}</figcaption>
+        </figure>
+      </div>
+    </li>
 
-            <ul class="flex flex-wrap gap-2">
-              {project.technologies.map((tech) => (
-                <li class={CHIP}>
-                  <tech.icon aria-hidden="true" className="size-4 shrink-0" />
-                  <span class="whitespace-nowrap">{tech.name}</span>
-                </li>
-              ))}
-            </ul>
+    <li class={`${CARD} grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_330px] lg:col-span-2`}>
+      <div class="flex flex-col items-start gap-4">
+        <h2 class={CARD_TITLE}>{barrito.title}</h2>
+        <p class={`${text} -mt-2`}>{barrito.description}</p>
+        <Points items={barrito.points} />
+        <Chips items={barrito.technologies} />
+        <SiteButton url={barrito.url} />
+      </div>
+      <img
+        src="/projects/barrito.avif"
+        alt={t("projects.barrito.alt")}
+        width="780"
+        height="922"
+        loading="lazy"
+        class={`${SHOT} self-start`}
+      />
+    </li>
 
-            {(project.githubUrl || project.liveUrl) && (
-              <div class="flex flex-wrap gap-2">
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={t("projects.githubOf", { project: project.title })}
-                    class={`${BUTTON} ${FOCUS}`}
-                  >
-                    <FaGithub aria-hidden="true" />
-                    {t("projects.github")}
-                  </a>
-                )}
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={t("projects.liveOf", { project: project.title })}
-                    class={`${BUTTON} ${FOCUS}`}
-                  >
-                    <FaArrowUpRightFromSquare aria-hidden="true" className="size-3.5" />
-                    {t("projects.live")}
-                  </a>
-                )}
-              </div>
-            )}
-            </div>
-          </li>
-        ))
-      }
-    </ul>
-  </main>
+    <li class={`${CARD} flex flex-col items-start gap-4`}>
+      <img
+        src="/projects/comunidad-reborn.avif"
+        alt={t("projects.reborn.alt")}
+        width="960"
+        height="600"
+        loading="lazy"
+        class={SHOT}
+      />
+      <h2 class={CARD_TITLE}>{reborn.title}</h2>
+      <p class={text}>{reborn.description}</p>
+      <Chips items={reborn.technologies} />
+      <SiteButton url={reborn.url} class="mt-auto" />
+    </li>
+  </ul>
 </Layout>

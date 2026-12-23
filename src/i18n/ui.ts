@@ -18,12 +18,19 @@ export function localizePath(path: string, lang: Lang): string {
 
 export const EMAIL = "renzo@battaglino.dev";
 
+export const cvPath = (lang: Lang) =>
+  lang === "es" ? "/cv/renzo-battaglino-cv-es.pdf" : "/cv/renzo-battaglino-cv.pdf";
+
+export const SOCIAL = {
+  LinkedIn: "https://linkedin.com/in/renzobxt",
+  GitHub: "https://github.com/Naghell",
+  X: "https://x.com/ren_tsx",
+};
+
 export const NAV = [
-  { path: "/tech-stack", key: "nav.stack" },
-  { path: "/about", key: "nav.about" },
   { path: "/projects", key: "nav.projects" },
   { path: "/experience", key: "nav.experience" },
-  { path: "/blog", key: "nav.blog" },
+  { path: "/about", key: "nav.about" },
 ] as const;
 
 const ui = {
@@ -31,61 +38,77 @@ const ui = {
     "site.tagline": "Full Stack Developer",
     "site.role": "Software Engineer",
 
-    "nav.home": "Home",
-    "nav.stack": "Tech stack",
+    "nav.main": "Main",
     "nav.about": "About me",
     "nav.projects": "Projects",
-    "nav.experience": "Work experience",
+    "nav.experience": "Experience",
     "nav.blog": "Blog",
-    "nav.back": "Back to home",
     "nav.skip": "Skip to content",
+
+    "menu.label": "Menu",
+    "menu.open": "Open menu",
+    "menu.close": "Close menu",
 
     "controls.language": "Language",
     "controls.theme.toDark": "Switch to dark theme",
     "controls.theme.toLight": "Switch to light theme",
+    "controls.theme.dark": "Dark theme",
+    "controls.theme.light": "Light theme",
 
-    "home.greeting": "Hello",
+    "actions.cv": "Open CV",
+    "actions.email": "Email me",
+
     "home.heading": "Hi, I'm Renzo",
-    "home.blurb": "TypeScript, fintech and product-minded engineering.",
-    "home.cv": "CV",
-    "home.email": "Email",
-    "home.blog.latest": "Latest post",
+    "home.portrait": "Illustrated portrait of Renzo",
+    "home.blurb": "Specialized in TypeScript, with end-to-end experience in web products and fintech.",
+    "home.habita.blurb": "My own product: software for Argentine real estate agencies, in production and with around 100 users.",
+    "home.habita.cta": "See how it's built",
+    "home.barrito.what": "A map where neighbors in Ombú and Escobar, in Córdoba, report problems on their streets.",
+    "home.barrito.audience": "Designed for older people, on their phones.",
+    "home.barrito.usage": "Non-profit, with around 50 users a day.",
+    "home.projects.cta": "See all projects",
+    "home.experience.cta": "See my experience",
+    "home.stack.short": "TypeScript, React, Next.js, Node.js, Go and more.",
+    "home.stack.cta": "See",
+    "home.stack.ctaRest": "my tech stack",
+    "home.about.blurb": "My path, how I work and what I enjoy away from code.",
+    "home.about.short": "Córdoba, Argentina. Native Spanish and B2 English.",
+    "home.about.cta": "Read more",
+
     "contact.title": "Contact",
     "contact.lead": "A role, a project or a question?",
     "contact.cta": "Write to me",
     "contact.copied": "Address copied",
     "contact.subject": "Contact from battaglino.dev",
-    "home.stack.blurb": "The technologies and tools I work with every day.",
-    "home.stack.cta": "Explore my stack",
-    "home.about.blurb": "My path, how I work and what I'm learning right now.",
-    "home.about.cta": "Read more",
-    "home.projects.blurb": "Habita, software for real estate agencies with around 400 users, plus the other products and sites I've built.",
-    "home.projects.cta": "View projects",
-    "home.experience.blurb": "Where I've worked and what I built there.",
-    "home.experience.cta": "See my experience",
-    "home.blog.blurb": "Notes on development, TypeScript and building products.",
-    "home.blog.cta": "Visit the blog",
 
-    "about.personal": "Personal info",
-    "about.summary": "Professional summary",
-    "about.interests": "Interests and hobbies",
     "about.journey": "My journey",
-    "about.name": "Name",
+    "about.work": "How I work",
+    "about.facts": "Details",
+    "about.interests": "What I enjoy",
     "about.location": "Location",
-    "about.occupation": "Occupation",
     "about.education": "Education",
     "about.languages": "Languages",
 
-    "experience.responsibilities": "Highlights",
-    "experience.technologies": "Technologies used",
-    "experience.present": "Present",
-    "experience.logoAlt": "{company} logo",
+    "experience.title": "Work experience",
+    "experience.stack": "Tech stack",
+    "experience.education": "Education",
+    "experience.degree": "Systems Engineering",
+    "experience.school": "Universidad Tecnológica Nacional (UTN FRC), through second year",
+    "experience.english": "English",
+    "experience.englishLevel": "B2 level",
 
-    "projects.github": "GitHub",
-    "projects.live": "Live site",
-    "projects.githubOf": "{project} on GitHub",
-    "projects.liveOf": "Open {project}",
+    "projects.habita.siteAlt": "The habita.ar home page: a neighbor at her window asks how much she pays this month",
+    "projects.habita.siteCaption": "The habita.ar home page",
+    "projects.habita.appAlt": "Habita in use: the rent collection screen and, next to it, a contract on a phone. Demo data",
+    "projects.habita.appCaption": "The back office, with demo data",
+    "projects.barrito.alt": "Barrito's home screen on a phone, with buttons to report a problem and see your reports",
+    "projects.reborn.alt": "The Comunidad Reborn home page: the name in golden pixel letters on a dark background",
 
+    "notFound.title": "Page not found",
+    "notFound.body": "This address doesn't exist or has changed.",
+    "notFound.cta": "Go to the home page",
+
+    "blog.blurb": "Notes on development, TypeScript and building products.",
     "blog.readMore": "Read the post",
     "blog.published": "Published",
     "blog.updated": "Updated",
@@ -99,61 +122,77 @@ const ui = {
     "site.tagline": "Desarrollador Full Stack",
     "site.role": "Software Engineer",
 
-    "nav.home": "Inicio",
-    "nav.stack": "Tecnologías",
+    "nav.main": "Principal",
     "nav.about": "Sobre mí",
     "nav.projects": "Proyectos",
-    "nav.experience": "Experiencia laboral",
+    "nav.experience": "Experiencia",
     "nav.blog": "Blog",
-    "nav.back": "Volver al inicio",
     "nav.skip": "Ir al contenido",
+
+    "menu.label": "Menú",
+    "menu.open": "Abrir el menú",
+    "menu.close": "Cerrar el menú",
 
     "controls.language": "Idioma",
     "controls.theme.toDark": "Cambiar al tema oscuro",
     "controls.theme.toLight": "Cambiar al tema claro",
+    "controls.theme.dark": "Tema oscuro",
+    "controls.theme.light": "Tema claro",
 
-    "home.greeting": "Hola",
+    "actions.cv": "Abrir CV",
+    "actions.email": "Escribirme",
+
     "home.heading": "Hola, soy Renzo",
-    "home.blurb": "TypeScript, fintech e ingeniería con foco en producto.",
-    "home.cv": "CV",
-    "home.email": "Email",
-    "home.blog.latest": "Último artículo",
+    "home.portrait": "Retrato ilustrado de Renzo",
+    "home.blurb": "Especializado en TypeScript, con experiencia de punta a punta en productos web y fintech.",
+    "home.habita.blurb": "Mi producto: un software para inmobiliarias argentinas, en producción y con unos 100 usuarios.",
+    "home.habita.cta": "Ver cómo está hecho",
+    "home.barrito.what": "Un mapa para que los vecinos de Ombú y Escobar, en Córdoba, avisen problemas del barrio.",
+    "home.barrito.audience": "Pensado para gente mayor, desde el celular.",
+    "home.barrito.usage": "Sin fines de lucro, con unos 50 usuarios por día.",
+    "home.projects.cta": "Ver todos los proyectos",
+    "home.experience.cta": "Ver mi experiencia",
+    "home.stack.short": "TypeScript, React, Next.js, Node.js, Go y más.",
+    "home.stack.cta": "Ver",
+    "home.stack.ctaRest": "mis tecnologías",
+    "home.about.blurb": "Mi recorrido, cómo trabajo y qué me gusta fuera del código.",
+    "home.about.short": "Córdoba, Argentina. Español nativo e inglés B2.",
+    "home.about.cta": "Leer más",
+
     "contact.title": "Contacto",
     "contact.lead": "¿Un puesto, un proyecto o una pregunta?",
     "contact.cta": "Escribime",
     "contact.copied": "Dirección copiada",
     "contact.subject": "Contacto desde battaglino.dev",
-    "home.stack.blurb": "Las tecnologías y herramientas con las que trabajo todos los días.",
-    "home.stack.cta": "Ver mis tecnologías",
-    "home.about.blurb": "Mi recorrido, cómo trabajo y qué estoy aprendiendo ahora.",
-    "home.about.cta": "Leer más",
-    "home.projects.blurb": "Habita, software para inmobiliarias con unos 400 usuarios, y los otros productos y sitios que construí.",
-    "home.projects.cta": "Ver proyectos",
-    "home.experience.blurb": "Dónde trabajé y qué construí en cada lugar.",
-    "home.experience.cta": "Ver mi experiencia",
-    "home.blog.blurb": "Notas sobre desarrollo, TypeScript y construir productos.",
-    "home.blog.cta": "Ir al blog",
 
-    "about.personal": "Datos personales",
-    "about.summary": "Resumen profesional",
-    "about.interests": "Intereses y hobbies",
     "about.journey": "Mi recorrido",
-    "about.name": "Nombre",
+    "about.work": "Cómo trabajo",
+    "about.facts": "Datos",
+    "about.interests": "Qué me gusta",
     "about.location": "Ubicación",
-    "about.occupation": "Ocupación",
     "about.education": "Formación",
     "about.languages": "Idiomas",
 
-    "experience.responsibilities": "Puntos destacados",
-    "experience.technologies": "Tecnologías utilizadas",
-    "experience.present": "Actualidad",
-    "experience.logoAlt": "Logo de {company}",
+    "experience.title": "Experiencia laboral",
+    "experience.stack": "Tecnologías",
+    "experience.education": "Formación",
+    "experience.degree": "Ingeniería en Sistemas",
+    "experience.school": "Universidad Tecnológica Nacional (UTN FRC), hasta segundo año",
+    "experience.english": "Inglés",
+    "experience.englishLevel": "Nivel B2",
 
-    "projects.github": "GitHub",
-    "projects.live": "Sitio en vivo",
-    "projects.githubOf": "{project} en GitHub",
-    "projects.liveOf": "Abrir {project}",
+    "projects.habita.siteAlt": "Portada de habita.ar: una vecina en su ventana pregunta cuánto paga este mes",
+    "projects.habita.siteCaption": "La portada de habita.ar",
+    "projects.habita.appAlt": "Habita en uso: la pantalla de cobranzas y, al lado, la ficha de un contrato en el celular. Datos de demostración",
+    "projects.habita.appCaption": "El backoffice, con datos de demostración",
+    "projects.barrito.alt": "Inicio de Barrito en el celular, con los botones Avisar un problema y Mis avisos",
+    "projects.reborn.alt": "Portada de Comunidad Reborn: el nombre en letras doradas pixeladas sobre fondo oscuro",
 
+    "notFound.title": "No encontramos esta página",
+    "notFound.body": "Esta dirección no existe o cambió.",
+    "notFound.cta": "Ir al inicio",
+
+    "blog.blurb": "Notas sobre desarrollo, TypeScript y construir productos.",
     "blog.readMore": "Leer el artículo",
     "blog.published": "Publicado",
     "blog.updated": "Actualizado",
@@ -168,12 +207,7 @@ const ui = {
 export type UIKey = keyof (typeof ui)["en"];
 
 export function useTranslations(lang: Lang) {
-  return function t(key: UIKey, vars?: Record<string, string>): string {
-    let s: string = ui[lang][key] ?? ui[DEFAULT_LANG][key];
-    // Full templated strings, never sentences assembled from fragments.
-    if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v);
-    return s;
-  };
+  return (key: UIKey): string => ui[lang][key];
 }
 
 /** Page <title> and meta description per route, per language. */
@@ -192,17 +226,12 @@ export const meta: Record<Lang, Record<string, { title: string; description: str
     "/experience": {
       title: "Work experience",
       description:
-        "Full Stack Developer, previously at Lannis (fintech: tax settlement and e-invoicing) and Edison. Next.js, Node.js, NestJS, Prisma and PostgreSQL.",
+        "Renzo Luis Battaglino, creator of Habita, previously at Lannis (fintech: tax settlement and e-invoicing) and Edison. Tech stack and education.",
     },
     "/projects": {
       title: "Projects",
       description:
-        "Habita, rental management software for Argentine real estate agencies with around 400 users, plus Barrito, a non-profit neighbourhood map, and other web projects built with Next.js, Go, PostgreSQL and Astro.",
-    },
-    "/tech-stack": {
-      title: "Tech stack",
-      description:
-        "The technologies I work with daily: TypeScript, React, Next.js, Astro, Node.js, NestJS, Prisma, PostgreSQL, Redis, Docker and AWS.",
+        "Habita, software for Argentine real estate agencies with around 100 users, Barrito, a non-profit neighborhood map, and Comunidad Reborn. Built with Next.js, Go and PostgreSQL.",
     },
     "/blog": {
       title: "Blog",
@@ -224,17 +253,12 @@ export const meta: Record<Lang, Record<string, { title: string; description: str
     "/experience": {
       title: "Experiencia laboral",
       description:
-        "Desarrollador Full Stack, antes en Lannis (fintech: liquidación de impuestos y facturación electrónica) y en Edison. Next.js, Node.js, NestJS, Prisma y PostgreSQL.",
+        "Renzo Luis Battaglino, creador de Habita, antes en Lannis (fintech: liquidación de impuestos y facturación electrónica) y en Edison. Tecnologías y formación.",
     },
     "/projects": {
       title: "Proyectos",
       description:
-        "Habita, un software de administración de alquileres para inmobiliarias argentinas con unos 400 usuarios, más Barrito, un mapa vecinal sin fines de lucro, y otros proyectos web con Next.js, Go, PostgreSQL y Astro.",
-    },
-    "/tech-stack": {
-      title: "Tecnologías",
-      description:
-        "Las tecnologías con las que trabajo todos los días: TypeScript, React, Next.js, Astro, Node.js, NestJS, Prisma, PostgreSQL, Redis, Docker y AWS.",
+        "Habita, un software para inmobiliarias argentinas con unos 100 usuarios, Barrito, un mapa vecinal sin fines de lucro, y Comunidad Reborn. Hechos con Next.js, Go y PostgreSQL.",
     },
     "/blog": {
       title: "Blog",
