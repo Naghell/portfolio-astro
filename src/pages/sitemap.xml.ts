@@ -5,7 +5,7 @@ import { getCollection } from "astro:content";
 
 // ponytail: hand-rolled instead of @astrojs/sitemap — a handful of routes × 2 locales,
 // and it has to emit xhtml:link alternates, which the integration needs config for anyway.
-const PAGES = ["/", "/about", "/experience", "/projects", "/tech-stack", "/blog"];
+const PAGES = ["/", "/about", "/experience", "/projects", "/blog"];
 
 export const GET: APIRoute = async ({ site }) => {
   const posts = await getCollection("blog");

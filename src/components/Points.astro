@@ -1,0 +1,17 @@
+---
+/** Bullets that open with their topic in bold, so the list can be skimmed. */
+interface Props {
+  items: [string, string][];
+  class?: string;
+}
+const { items, class: className = "" } = Astro.props;
+---
+<ul class={`grid list-disc content-start gap-x-10 gap-y-3 pl-5 leading-relaxed text-content-secondary marker:text-content-accent ${className}`}>
+  {
+    items.map(([lead, rest]) => (
+      <li class="min-w-0 text-pretty">
+        <strong class="font-semibold text-content-primary">{lead}</strong> {rest}
+      </li>
+    ))
+  }
+</ul>

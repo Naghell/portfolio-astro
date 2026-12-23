@@ -11,11 +11,11 @@ export const CARD_TITLE = "text-balance text-xl font-semibold text-content-prima
 /** Defined once in theme.css; see the note there on why it is a shorthand. */
 export const FOCUS = "focus-ring";
 
-/** Inner radius = outer radius - padding, so nested corners stay concentric. */
-export const INNER_RADIUS = "rounded-lg";
+/** Screenshot on a tile. */
+export const SHOT = "h-auto w-full rounded-lg outline outline-1 -outline-offset-1 outline-image";
 
 export const BUTTON =
-  "inline-flex min-h-11 items-center gap-2 rounded-lg bg-surface-inset px-3 py-2 text-sm font-semibold text-content-primary transition-[color,background-color,scale] duration-150 hover:text-content-accent active:scale-[0.96] motion-reduce:active:scale-100";
+  "inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg bg-surface-inset px-3 py-2 text-sm font-semibold text-content-primary [overflow-wrap:anywhere] transition-[color,background-color,scale] duration-150 hover:text-content-accent active:scale-[0.96] motion-reduce:active:scale-100";
 
 export const CHIP =
-  "inline-flex items-center gap-1.5 rounded-md bg-surface-inset px-2 py-1 text-sm text-content-secondary";
+  "inline-flex items-center gap-1.5 rounded-md bg-surface-inset px-2 py-1 text-sm text-content-secondary [overflow-wrap:anywhere]";

@@ -1,0 +1,15 @@
+---
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import { BUTTON, FOCUS } from "../styles/ui";
+
+/** `relative z-10` keeps it above the tile's stretched link, when there is one. */
+interface Props {
+  url: string;
+  class?: string;
+}
+const { url, class: className = "" } = Astro.props;
+---
+<a href={url} target="_blank" rel="noopener noreferrer" class={`${BUTTON} ${FOCUS} relative z-10 ${className}`}>
+  <FaArrowUpRightFromSquare aria-hidden="true" className="size-3.5 shrink-0" />
+  {url.replace("https://", "")}
+</a>

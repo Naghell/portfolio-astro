@@ -1,0 +1,23 @@
+---
+import { TECH, type Tech } from "../utils/tech";
+import { CHIP } from "../styles/ui";
+
+interface Props {
+  items: Tech[];
+  class?: string;
+}
+const { items, class: className = "flex" } = Astro.props;
+---
+<ul class={`flex-wrap gap-2 ${className}`}>
+  {
+    items.map((name) => {
+      const Icon = TECH[name];
+      return (
+        <li class={CHIP}>
+          <Icon aria-hidden="true" className="size-4 shrink-0" />
+          {name}
+        </li>
+      );
+    })
+  }
+</ul>
