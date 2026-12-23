@@ -1,6 +1,6 @@
 # battaglino.dev
 
-Personal portfolio and blog of Renzo Luis Battaglino, built with Astro and Tailwind CSS. Live at [battaglino.dev](https://battaglino.dev).
+Personal portfolio and blog of Renzo Luis Battaglino, built with Astro and Tailwind CSS. Live at [battaglino.dev](https://www.battaglino.dev).
 
 ## Features
 
@@ -40,7 +40,7 @@ Personal portfolio and blog of Renzo Luis Battaglino, built with Astro and Tailw
 
 ## Languages
 
-Pages live once, under `src/pages/[...lang]/`. The rest param is `undefined` for Spanish
+Pages live once, under `src/pages/[...lang]/` (`404.astro` is one bilingual page outside it). The rest param is `undefined` for Spanish
 (`/about`) and `"en"` for English (`/en/about`). All copy lives in `src/i18n/ui.ts`; the
 data files in `src/utils/` export `(lang) => data`.
 
@@ -59,7 +59,8 @@ the stored preference, so the site goes back to following the OS.
 
 ## SEO
 
-The canonical domain lives in `astro.config.mjs` (`site`). Change it there and the canonical
+The canonical domain lives in `astro.config.mjs` (`site`). It includes `www` because
+`battaglino.dev` redirects there. Change it there and the canonical
 links, Open Graph URLs and `sitemap.xml` follow. `public/robots.txt` hardcodes the sitemap URL —
 update it too if the domain changes.
 
@@ -68,9 +69,11 @@ tagline changes.
 
 ## CV
 
-The PDFs in `public/cv/` are generated, not hand-made. Content comes from the site's own
-data (`src/utils/experience.ts`, `src/utils/about.ts`) plus the CV-only fields in
-`cv/data.mjs`, so the CV cannot drift from the site.
+The PDFs in `public/cv/` are the ones Renzo exports by hand. When they change, update the site's
+own copy in `src/utils/` to match.
+
+`cv/build.mjs` can still render a CV from `cv/data.mjs`, but it writes to those same two files:
+running it replaces the published PDFs.
 
 ```bash
 bun cv/build.mjs

@@ -5,7 +5,7 @@
 
 export const contact = {
   name: "Renzo Luis Battaglino",
-  emails: ["renzo@battaglino.dev", "renzojmp@gmail.com"],
+  emails: ["renzo@battaglino.dev", "naghell.dev@gmail.com"],
   site: "battaglino.dev",
   linkedin: "linkedin.com/in/renzobxt",
   github: "github.com/Naghell",
@@ -17,14 +17,14 @@ export const cv = {
     title: "Full Stack Developer",
     location: "Córdoba, Argentina",
     summary:
-      "Full Stack Developer specialized in TypeScript, with end-to-end experience across web products and fintech. Creator of Habita, a SaaS for real estate agencies in production with around 400 users. Previously spent a year and a half at Lannis building a tax settlement and e-invoicing platform. Product-minded profile: feature design, PRD writing and technical ownership of projects.",
+      "Full Stack Developer specialized in TypeScript, with end-to-end experience across web products and fintech. Creator of Habita, a SaaS for real estate agencies in production with around 100 users. Previously spent a year and a half at Lannis building a tax settlement and e-invoicing platform. Product-minded profile: feature design, PRD writing and technical ownership of projects.",
     experience: [
       {
         position: "Creator and Full Stack Developer",
         company: "Habita",
         period: "August 2026 – Present",
         blurb:
-          "Own product (habita.ar): multi-tenant SaaS for Argentine real estate agencies, in production with around 400 users.",
+          "Own product (habita.ar): multi-tenant SaaS for Argentine real estate agencies, in production with around 100 users.",
         bullets: [
           "Designed and built the whole product: contracts with automatic index adjustment (ICL, IPC, UVA, CER), rent collection, owner settlements with itemized commission, daily cash book and condominium management",
           "Owner and tenant portals, a public site per agency, WhatsApp notifications and portfolio import from eSecure and spreadsheets",
@@ -77,7 +77,7 @@ export const cv = {
     projects: [
       {
         name: "Barrito — barrito.battaglino.dev (in production)",
-        note: "Own non-profit project with around 100 daily users: a map where neighbors in Ombú and Escobar (Córdoba) report local issues, designed for older people on mobile. Four-step reporting with photo and location, Waze-style confirmation votes, and delegate and admin roles for moderation. Go API (net/http, pgx, sqlc), Next.js, MapLibre, PostgreSQL, S3-compatible photo storage with EXIF stripping and SafeSearch screening, deployed with Docker Compose and GitHub Actions.",
+        note: "Own non-profit project with around 50 daily users: a map where neighbors in Ombú and Escobar (Córdoba) report local issues, designed for older people on mobile. Four-step reporting with photo and location, Waze-style confirmation votes, and delegate and admin roles for moderation. Go API (net/http, pgx, sqlc), Next.js, MapLibre, PostgreSQL, S3-compatible photo storage with EXIF stripping and SafeSearch screening, deployed with Docker Compose and GitHub Actions.",
       },
       {
         name: "Comunidad Reborn — comunidadreborn.net",
@@ -105,14 +105,14 @@ export const cv = {
     title: "Desarrollador Full Stack | Full Stack Developer",
     location: "Córdoba, Argentina",
     summary:
-      "Desarrollador Full Stack especializado en TypeScript, con experiencia end-to-end en productos web y fintech. Creador de Habita, un SaaS para inmobiliarias en producción con unos 400 usuarios. Antes, un año y medio en Lannis construyendo una plataforma de liquidación de impuestos y facturación electrónica. Perfil orientado a producto: diseño de features, redacción de PRDs y liderazgo técnico de proyectos.",
+      "Desarrollador Full Stack especializado en TypeScript, con experiencia end-to-end en productos web y fintech. Creador de Habita, un SaaS para inmobiliarias en producción con unos 100 usuarios. Antes, un año y medio en Lannis construyendo una plataforma de liquidación de impuestos y facturación electrónica. Perfil orientado a producto: diseño de features, redacción de PRDs y liderazgo técnico de proyectos.",
     experience: [
       {
         position: "Creador y desarrollador Full Stack",
         company: "Habita",
         period: "Agosto 2026 – Actualidad",
         blurb:
-          "Producto propio (habita.ar): SaaS multi-tenant para inmobiliarias argentinas, en producción con unos 400 usuarios.",
+          "Producto propio (habita.ar): SaaS multi-tenant para inmobiliarias argentinas, en producción con unos 100 usuarios.",
         bullets: [
           "Diseño y desarrollo del producto completo: contratos con ajuste automático por índice (ICL, IPC, UVA, CER), cobranzas, liquidaciones al propietario con comisión ítem por ítem, caja diaria y administración de consorcios",
           "Portales de propietario e inquilino, sitio público por inmobiliaria, avisos por WhatsApp e importación de cartera desde eSecure y planillas",
@@ -165,7 +165,7 @@ export const cv = {
     projects: [
       {
         name: "Barrito — barrito.battaglino.dev (en producción)",
-        note: "Proyecto propio sin fines de lucro, con unos 100 usuarios por día: mapa para que los vecinos de Ombú y Escobar (Córdoba) avisen problemas del barrio, pensado para gente mayor desde el celular. Reporte en cuatro pasos con foto y ubicación, votos de confirmación estilo Waze, y roles de delegado y administrador para moderar. API en Go (net/http, pgx, sqlc), Next.js, MapLibre, PostgreSQL, fotos en almacenamiento S3 sin EXIF y filtradas con SafeSearch, desplegado con Docker Compose y GitHub Actions.",
+        note: "Proyecto propio sin fines de lucro, con unos 50 usuarios por día: mapa para que los vecinos de Ombú y Escobar (Córdoba) avisen problemas del barrio, pensado para gente mayor desde el celular. Reporte en cuatro pasos con foto y ubicación, votos de confirmación estilo Waze, y roles de delegado y administrador para moderar. API en Go (net/http, pgx, sqlc), Next.js, MapLibre, PostgreSQL, fotos en almacenamiento S3 sin EXIF y filtradas con SafeSearch, desplegado con Docker Compose y GitHub Actions.",
       },
       {
         name: "Comunidad Reborn — comunidadreborn.net",
