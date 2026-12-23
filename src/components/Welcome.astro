@@ -3,7 +3,7 @@ import { Image } from "astro:assets";
 import { FaLinkedin, FaGithub, FaXTwitter } from "react-icons/fa6";
 import { IoMdDocument, IoMdMail } from "react-icons/io";
 import { EMAIL, SOCIAL, cvPath, useTranslations, type Lang } from "../i18n/ui";
-import { BUTTON, FOCUS } from "../styles/ui";
+import { BUTTON } from "../styles/ui";
 
 interface Props {
   lang: Lang;
@@ -49,7 +49,7 @@ const social = [
   <div class="grid basis-full grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2 md:order-1 md:basis-auto">
     {
       actions.map(({ href, label, Icon }) => (
-        <a href={href} target={href.startsWith("/") ? "_blank" : undefined} class={`${BUTTON} ${FOCUS} justify-center`}>
+        <a href={href} target={href.startsWith("/") ? "_blank" : undefined} class={`${BUTTON} justify-center`}>
           <Icon aria-hidden="true" className="shrink-0" />
           {label}
         </a>
@@ -67,7 +67,7 @@ const social = [
             rel="noopener noreferrer"
             aria-label={label}
             title={label}
-            class={`${BUTTON} ${FOCUS} w-full justify-center`}
+            class={`${BUTTON} w-full justify-center`}
           >
             <Icon aria-hidden="true" className="size-[18px]" />
           </a>

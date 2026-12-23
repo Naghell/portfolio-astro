@@ -27,7 +27,7 @@ const square =
   `${FOCUS} inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-surface text-content-secondary ` +
   "[transition-property:color,scale] duration-150 hover:text-content-primary active:scale-[0.96] motion-reduce:active:scale-100";
 /** BUTTON on the page instead of on a card, so one tone up. */
-const menuButton = `${BUTTON} ${FOCUS} justify-center !bg-surface`;
+const menuButton = `${BUTTON} justify-center !bg-surface`;
 const menuRow = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-2";
 ---
 
@@ -65,13 +65,12 @@ const menuRow = "grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] ga
     <button
       type="button"
       data-theme-toggle
-      data-label-dark={t("controls.theme.toDark")}
-      data-label-light={t("controls.theme.toLight")}
-      aria-label={t("controls.theme.toDark")}
       class={square}
     >
       <FiSun aria-hidden="true" className="hidden size-[18px] dark:block" />
       <FiMoon aria-hidden="true" className="size-[18px] dark:hidden" />
+      <span class="sr-only dark:hidden">{t("controls.theme.toDark")}</span>
+      <span class="hidden dark:inline dark:sr-only">{t("controls.theme.toLight")}</span>
     </button>
   </div>
 

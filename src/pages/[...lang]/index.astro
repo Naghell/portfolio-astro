@@ -10,7 +10,7 @@ import { workExperience } from "../../utils/experience";
 import { project } from "../../utils/projects";
 import { MAIN_STACK } from "../../utils/stack";
 import { aboutData } from "../../utils/about";
-import { CARD, CARD_HOVER, CARD_TITLE, SHOT } from "../../styles/ui";
+import { CARD, CARD_TITLE, SHOT, TILE } from "../../styles/ui";
 
 export const getStaticPaths = langPaths;
 
@@ -22,10 +22,8 @@ const barrito = project("barrito", lang);
 const about = aboutData(lang);
 const [user, domain] = EMAIL.split("@");
 
-/** Every tile opens its page through one stretched link. */
-const tile = `${CARD} ${CARD_HOVER} group relative`;
 /** The two small tiles that share a row on a phone. */
-const small = `${tile} flex flex-col gap-2 md:gap-4`;
+const small = `${TILE} flex flex-col gap-2 md:gap-4`;
 ---
 
 <Layout lang={lang} path="/">
@@ -36,7 +34,7 @@ const small = `${tile} flex flex-col gap-2 md:gap-4`;
     </div>
 
     <!-- The button follows the screenshot on a phone and sits beside the title from md up. -->
-    <div class={`${tile} col-span-full grid grid-cols-1 content-start items-start gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-6 lg:col-span-2`}>
+    <div class={`${TILE} col-span-full grid grid-cols-1 content-start items-start gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-6 lg:col-span-2`}>
       <div>
         <h2 class="text-3xl font-bold tracking-tight text-content-primary">{habita.title}</h2>
         <p class="mt-2 text-pretty leading-relaxed text-content-secondary">{t("home.habita.blurb")}</p>
@@ -54,12 +52,12 @@ const small = `${tile} flex flex-col gap-2 md:gap-4`;
       <SiteButton url={habita.url} class="justify-self-start md:mt-1" />
       <StretchedLink
         href={localizePath("/projects", lang)}
-        class="justify-self-start font-medium text-content-accent md:order-1 md:col-span-2"
+        class="justify-self-start md:order-1 md:col-span-2"
         >{t("home.habita.cta")}</StretchedLink
       >
     </div>
 
-    <div class={`${tile} col-span-full grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_264px] lg:col-span-2`}>
+    <div class={`${TILE} col-span-full grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_264px] lg:col-span-2`}>
       <div class="flex flex-col gap-4">
         <div class="flex items-center gap-3">
           <img src="/projects/barrito-logo.avif" alt="" width="40" height="40" loading="lazy" class="size-10 shrink-0 rounded-lg md:hidden" />
@@ -68,7 +66,7 @@ const small = `${tile} flex flex-col gap-2 md:gap-4`;
         <p class="text-pretty leading-relaxed text-content-secondary md:-mt-2">
           {t("home.barrito.what")} <span class="hidden md:inline">{t("home.barrito.audience")}</span> {t("home.barrito.usage")}
         </p>
-        <Chips items={barrito.technologies} class="hidden md:flex" />
+        <Chips items={barrito.technologies} class="max-md:hidden" />
         <SiteButton url={barrito.url} class="self-start" />
         <StretchedLink href={localizePath("/projects", lang)}>{t("home.projects.cta")}</StretchedLink>
       </div>
@@ -82,7 +80,7 @@ const small = `${tile} flex flex-col gap-2 md:gap-4`;
       />
     </div>
 
-    <div class={`${tile} col-span-full flex flex-col gap-4 md:col-span-1`}>
+    <div class={`${TILE} col-span-full flex flex-col gap-4 md:col-span-1`}>
       <h2 class={CARD_TITLE}>{t("experience.title")}</h2>
       <ol class="grid gap-4">
         {
@@ -106,7 +104,7 @@ const small = `${tile} flex flex-col gap-2 md:gap-4`;
     <div class={small}>
       <h2 class={`${CARD_TITLE} max-md:text-lg`}>{t("experience.stack")}</h2>
       <p class="text-sm text-content-secondary md:hidden">{t("home.stack.short")}</p>
-      <Chips items={MAIN_STACK} class="hidden md:flex" />
+      <Chips items={MAIN_STACK} class="max-md:hidden" />
       <StretchedLink href={`${localizePath("/experience", lang)}#stack`}
         >{t("home.stack.cta")}<span class="max-md:sr-only">&nbsp;{t("home.stack.ctaRest")}</span></StretchedLink
       >
@@ -125,7 +123,7 @@ const small = `${tile} flex flex-col gap-2 md:gap-4`;
 
     <!-- Contact: the one filled tile. mailto does nothing without a mail app (webmail users), so
          the click also copies the address and says so: something visible always happens. -->
-    <div class="group relative col-span-full flex flex-col gap-4 rounded-2xl bg-accent-fill p-5 text-accent-on transition-colors duration-200 hover:bg-accent-fill-hover sm:p-6 md:col-span-1">
+    <div id="contacto" class="group relative col-span-full flex flex-col gap-4 rounded-2xl bg-accent-fill p-5 text-accent-on transition-colors duration-200 hover:bg-accent-fill-hover sm:p-6 md:col-span-1">
       <h2 class="text-balance text-xl font-semibold">{t("contact.title")}</h2>
       <p class="text-pretty leading-relaxed">{t("contact.lead")}</p>
       <p class="break-words text-lg font-semibold">{user}<wbr />@{domain}</p>
@@ -133,7 +131,7 @@ const small = `${tile} flex flex-col gap-2 md:gap-4`;
         href={`mailto:${EMAIL}?subject=${encodeURIComponent(t("contact.subject"))}`}
         data-copy={EMAIL}
         data-done={t("contact.copied")}
-        class="font-semibold"
+        class="!font-semibold !text-inherit"
         ><span data-copy-label aria-live="polite">{t("contact.cta")}</span></StretchedLink
       >
     </div>

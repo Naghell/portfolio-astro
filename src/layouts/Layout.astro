@@ -9,7 +9,7 @@ import {
   SOCIAL,
   LANGS,
   DEFAULT_LANG,
-  localizePath,
+  localizedPaths,
   useTranslations,
   meta as routeMeta,
   type Lang,
@@ -42,8 +42,7 @@ const {
 } = Astro.props;
 
 const t = useTranslations(lang);
-const paths =
-  altPaths ?? (Object.fromEntries(LANGS.map((l) => [l, localizePath(path, l)])) as Record<Lang, string>);
+const paths = altPaths ?? localizedPaths(path);
 const fallback = routeMeta[lang][path];
 const title = titleOverride ?? fallback?.title ?? "";
 const description = descriptionOverride ?? fallback?.description ?? "";
@@ -178,14 +177,6 @@ const personSchema = {
   const KEY = "theme";
   const systemDark = () => matchMedia("(prefers-color-scheme: dark)").matches;
 
-  function syncLabel() {
-    const isDark = document.documentElement.classList.contains("dark");
-    for (const el of document.querySelectorAll<HTMLElement>("[data-theme-toggle]")) {
-      const next = isDark ? el.dataset.labelLight : el.dataset.labelDark;
-      if (next) el.setAttribute("aria-label", next);
-    }
-  }
-
   document.addEventListener("click", (e) => {
     const btn = (e.target as Element | null)?.closest("[data-theme-toggle]");
     if (!btn) return;
@@ -207,7 +198,6 @@ const personSchema = {
     } catch (_) {
       /* storage unavailable: the choice lasts for this page only */
     }
-    syncLabel();
   });
 
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => {
@@ -219,7 +209,6 @@ const personSchema = {
     }
     if (stored) return;
     document.documentElement.classList.toggle("dark", e.matches);
-    syncLabel();
   });
 
   // Astro swaps the document on navigation; re-apply before the new page paints.
@@ -232,8 +221,5 @@ const personSchema = {
     }
     const dark = stored === "dark" || (stored !== "light" && systemDark());
     document.documentElement.classList.toggle("dark", dark);
-    syncLabel();
   });
-
-  syncLabel();
 </script>

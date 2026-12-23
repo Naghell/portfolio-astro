@@ -70,7 +70,7 @@ tagline changes.
 ## CV
 
 The PDFs in `public/cv/` are the ones Renzo exports by hand. When they change, update the site's
-own copy in `src/utils/` to match.
+own copy to match: `src/utils/`, and `src/i18n/ui.ts`, which holds the Habita and Barrito user counts.
 
 `cv/build.mjs` can still render a CV from `cv/data.mjs`, but it writes to those same two files:
 running it replaces the published PDFs.

@@ -6,9 +6,9 @@ interface Props {
   items: Tech[];
   class?: string;
 }
-const { items, class: className = "flex" } = Astro.props;
+const { items, class: className = "" } = Astro.props;
 ---
-<ul class={`flex-wrap gap-2 ${className}`}>
+<ul class={`flex flex-wrap gap-2 ${className}`}>
   {
     items.map((name) => {
       const Icon = TECH[name];

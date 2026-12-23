@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
-import { DEFAULT_LANG, LANGS, localizePath } from "../i18n/ui";
-import { postPathsByKey, type PostPaths } from "../i18n/posts";
+import { DEFAULT_LANG, LANGS, localizedPaths } from "../i18n/ui";
+import { postPathsByKey } from "../i18n/posts";
 import { getCollection } from "astro:content";
 
 // ponytail: hand-rolled instead of @astrojs/sitemap — a handful of routes × 2 locales,
@@ -14,7 +14,7 @@ export const GET: APIRoute = async ({ site }) => {
   // { paths: url per language, lastmod }
   const routes = [
     ...PAGES.map((p) => ({
-      paths: Object.fromEntries(LANGS.map((l) => [l, localizePath(p, l)])) as PostPaths,
+      paths: localizedPaths(p),
       lastmod: null as Date | null,
     })),
     ...[...new Set(posts.map((p) => p.data.translationKey))].map((key) => {

@@ -16,6 +16,10 @@ export function localizePath(path: string, lang: Lang): string {
   return base.endsWith("/") ? base : `${base}/`;
 }
 
+/** The same page in every language. */
+export const localizedPaths = (path: string) =>
+  Object.fromEntries(LANGS.map((l) => [l, localizePath(path, l)])) as Record<Lang, string>;
+
 export const EMAIL = "renzo@battaglino.dev";
 
 export const cvPath = (lang: Lang) =>
@@ -97,7 +101,7 @@ const ui = {
     "experience.english": "English",
     "experience.englishLevel": "B2 level",
 
-    "projects.habita.siteAlt": "The habita.ar home page: a neighbor at her window asks how much she pays this month",
+    "projects.habita.siteAlt": "The habita.ar home page, with a neighbor asking from her window how much she pays this month",
     "projects.habita.siteCaption": "The habita.ar home page",
     "projects.habita.appAlt": "Habita in use: the rent collection screen and, next to it, a contract on a phone. Demo data",
     "projects.habita.appCaption": "The back office, with demo data",
@@ -181,7 +185,7 @@ const ui = {
     "experience.english": "Inglés",
     "experience.englishLevel": "Nivel B2",
 
-    "projects.habita.siteAlt": "Portada de habita.ar: una vecina en su ventana pregunta cuánto paga este mes",
+    "projects.habita.siteAlt": "Portada de habita.ar, con una vecina que pregunta desde su ventana cuánto paga este mes",
     "projects.habita.siteCaption": "La portada de habita.ar",
     "projects.habita.appAlt": "Habita en uso: la pantalla de cobranzas y, al lado, la ficha de un contrato en el celular. Datos de demostración",
     "projects.habita.appCaption": "El backoffice, con datos de demostración",
