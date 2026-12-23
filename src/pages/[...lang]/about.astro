@@ -34,7 +34,7 @@ const text = "max-w-[65ch] text-pretty leading-relaxed text-content-secondary";
     </section>
     <section class={CARD}>
       <h2 class={`${CARD_TITLE} mb-3`}>{t("about.interests")}</h2>
-      <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3 text-content-secondary">
+      <ul class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(9rem,34%)),1fr))] gap-3 text-content-secondary">
         {
           about.interests.map((interest) => (
             <li class="flex items-center gap-2">

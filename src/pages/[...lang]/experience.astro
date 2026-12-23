@@ -19,8 +19,8 @@ const t = useTranslations(lang);
 <Layout lang={lang} path="/experience">
   <PageHeader title={t("experience.title")} />
 
-  <div class="grid gap-3 md:gap-4">
-    <ol class="grid gap-3 md:gap-4">
+  <div class="grid grid-cols-1 gap-3 md:gap-4">
+    <ol class="grid grid-cols-1 gap-3 md:gap-4">
       {
         workExperience(lang).map((job) => (
           <li class={`${CARD} grid grid-cols-1 items-center gap-x-10 gap-y-4 md:grid-cols-2 md:gap-y-5`}>

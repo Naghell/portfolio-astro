@@ -18,4 +18,4 @@ export const BUTTON =
   "inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg bg-surface-inset px-3 py-2 text-sm font-semibold text-content-primary [overflow-wrap:anywhere] transition-[color,background-color,scale] duration-150 hover:text-content-accent active:scale-[0.96] motion-reduce:active:scale-100";
 
 export const CHIP =
-  "inline-flex items-center gap-1.5 rounded-md bg-surface-inset px-2 py-1 text-sm text-content-secondary";
+  "inline-flex items-center gap-1.5 rounded-md bg-surface-inset px-2 py-1 text-sm text-content-secondary [overflow-wrap:anywhere]";

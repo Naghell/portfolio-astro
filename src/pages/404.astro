@@ -20,12 +20,12 @@ const text = "text-pretty leading-relaxed text-content-secondary";
 >
   <div class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
     <div class={`${CARD} flex flex-col items-start gap-4`}>
-      <h1 class={CARD_TITLE}>{es("notFound.title")}</h1>
+      <h1 class={`${CARD_TITLE} [overflow-wrap:anywhere]`}>{es("notFound.title")}</h1>
       <p class={text}>{es("notFound.body")}</p>
       <a href={homes.es} class={`${BUTTON} ${FOCUS}`}>{es("notFound.cta")}</a>
     </div>
     <div lang="en" class={`${CARD} flex flex-col items-start gap-4`}>
-      <h2 class={CARD_TITLE}>{en("notFound.title")}</h2>
+      <h2 class={`${CARD_TITLE} [overflow-wrap:anywhere]`}>{en("notFound.title")}</h2>
       <p class={text}>{en("notFound.body")}</p>
       <a href={homes.en} class={`${BUTTON} ${FOCUS}`}>{en("notFound.cta")}</a>
     </div>
