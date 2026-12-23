@@ -1,10 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { LANGS, localizePath, useTranslations, type Lang } from "../i18n/ui";
-import { BUTTON, CARD, CARD_TITLE, FOCUS } from "../styles/ui";
+import { localizedPaths, useTranslations } from "../i18n/ui";
+import { BUTTON, CARD, CARD_TITLE } from "../styles/ui";
 
 // One static file answers every wrong address, so it speaks both languages.
-const homes = Object.fromEntries(LANGS.map((l) => [l, localizePath("/", l)])) as Record<Lang, string>;
+const homes = localizedPaths("/");
 const es = useTranslations("es");
 const en = useTranslations("en");
 const text = "text-pretty leading-relaxed text-content-secondary";
@@ -22,12 +22,12 @@ const text = "text-pretty leading-relaxed text-content-secondary";
     <div class={`${CARD} flex flex-col items-start gap-4`}>
       <h1 class={`${CARD_TITLE} [overflow-wrap:anywhere]`}>{es("notFound.title")}</h1>
       <p class={text}>{es("notFound.body")}</p>
-      <a href={homes.es} class={`${BUTTON} ${FOCUS}`}>{es("notFound.cta")}</a>
+      <a href={homes.es} class={BUTTON}>{es("notFound.cta")}</a>
     </div>
     <div lang="en" class={`${CARD} flex flex-col items-start gap-4`}>
       <h2 class={`${CARD_TITLE} [overflow-wrap:anywhere]`}>{en("notFound.title")}</h2>
       <p class={text}>{en("notFound.body")}</p>
-      <a href={homes.en} class={`${BUTTON} ${FOCUS}`}>{en("notFound.cta")}</a>
+      <a href={homes.en} class={BUTTON}>{en("notFound.cta")}</a>
     </div>
   </div>
 </Layout>

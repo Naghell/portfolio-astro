@@ -48,7 +48,7 @@ const t = useTranslations(lang);
               </a>
             </div>
             <Points items={job.points} class="md:col-span-2 md:grid-cols-2" />
-            <Chips items={job.technologies} class="flex md:col-span-2" />
+            <Chips items={job.technologies} class="md:col-span-2" />
           </li>
         ))
       }
@@ -80,7 +80,7 @@ const t = useTranslations(lang);
           <h3 class="font-medium text-content-primary">{t("experience.english")}</h3>
           <p class="leading-relaxed text-content-secondary">{t("experience.englishLevel")}</p>
         </div>
-        <a href={cvPath(lang)} target="_blank" class={`${BUTTON} ${FOCUS} justify-self-start md:justify-self-end`}>
+        <a href={cvPath(lang)} target="_blank" class={`${BUTTON} justify-self-start md:justify-self-end`}>
           <IoMdDocument aria-hidden="true" className="shrink-0" />
           {t("actions.cv")}
         </a>

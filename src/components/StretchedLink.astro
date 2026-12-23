@@ -4,9 +4,9 @@ import type { HTMLAttributes } from "astro/types";
 /** The action link of a tile, clickable over all of it. See `.stretched-link` in theme.css.
  *  Keep the label tight against the closing tag: a space there widens the gap to the arrow. */
 type Props = HTMLAttributes<"a">;
-const { class: className = "font-medium text-content-accent", ...rest } = Astro.props;
+const { class: className = "", ...rest } = Astro.props;
 ---
-<a {...rest} class={`stretched-link mt-auto self-start py-0.5 text-sm ${className}`}>
+<a {...rest} class={`stretched-link mt-auto self-start py-0.5 text-sm font-medium text-content-accent ${className}`}>
   <slot /><span
     aria-hidden="true"
     class="inline-block transition-transform duration-150 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"

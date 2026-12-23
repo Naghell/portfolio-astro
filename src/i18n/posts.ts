@@ -1,7 +1,7 @@
 import { getCollection } from "astro:content";
-import { LANGS, localizePath, type Lang } from "./ui";
+import { localizePath, localizedPaths, type Lang } from "./ui";
 
-export type PostPaths = Record<Lang, string>;
+type PostPaths = Record<Lang, string>;
 
 /** Maps every post to the URL of its counterpart in each language, so switching
  *  language on a post lands on the translation instead of a 404. A post with no
@@ -12,9 +12,7 @@ export async function postPathsByKey(): Promise<Map<string, PostPaths>> {
 
   for (const post of posts) {
     const key = post.data.translationKey;
-    const entry =
-      map.get(key) ??
-      (Object.fromEntries(LANGS.map((l) => [l, localizePath("/blog", l)])) as PostPaths);
+    const entry = map.get(key) ?? localizedPaths("/blog");
     entry[post.data.lang] = localizePath(`/blog/${post.slug}`, post.data.lang);
     map.set(key, entry);
   }

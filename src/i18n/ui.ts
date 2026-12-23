@@ -16,6 +16,10 @@ export function localizePath(path: string, lang: Lang): string {
   return base.endsWith("/") ? base : `${base}/`;
 }
 
+/** The same page in every language. */
+export const localizedPaths = (path: string) =>
+  Object.fromEntries(LANGS.map((l) => [l, localizePath(path, l)])) as Record<Lang, string>;
+
 export const EMAIL = "renzo@battaglino.dev";
 
 export const cvPath = (lang: Lang) =>

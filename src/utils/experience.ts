@@ -19,8 +19,8 @@ const habita = {
   url: "https://habita.ar",
   technologies: [
     "Next.js", "React", "TypeScript", "Bun", "Hono", "Prisma", "PostgreSQL", "MCP", "Docker", "GitHub Actions", "Tailwind",
-  ] as Tech[],
-};
+  ],
+} satisfies Partial<Job>;
 
 const lannis = {
   company: "Lannis",
@@ -28,8 +28,8 @@ const lannis = {
   url: "https://lannis.app",
   technologies: [
     "Next.js", "React", "TypeScript", "Node.js", "Prisma", "PostgreSQL", "Redis", "Docker", "GitHub Actions", "Stripe", "Clerk", "Tailwind",
-  ] as Tech[],
-};
+  ],
+} satisfies Partial<Job>;
 
 const edison = {
   company: "Edison",
@@ -37,8 +37,8 @@ const edison = {
   url: "https://somosedison.com",
   technologies: [
     "Next.js", "React", "Redux/RTK", "NestJS", "Prisma", "MariaDB", "Mercado Pago", "Stripe", "AWS", "Tailwind",
-  ] as Tech[],
-};
+  ],
+} satisfies Partial<Job>;
 
 const en: Job[] = [
   {
