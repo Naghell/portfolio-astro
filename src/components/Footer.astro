@@ -8,7 +8,7 @@ interface Props {
 }
 const { lang, path } = Astro.props;
 const t = useTranslations(lang);
-const link = `${FOCUS} inline-flex min-h-11 items-center rounded-sm px-3 text-sm font-medium text-content-secondary transition-colors duration-150 hover:text-content-primary`;
+const link = `${FOCUS} inline-flex min-h-11 min-w-11 items-center justify-end rounded-sm px-3 text-sm font-medium text-content-secondary transition-colors duration-150 hover:text-content-primary`;
 ---
 <footer class="mx-auto w-full max-w-6xl px-4 pb-8 sm:px-6">
   <ul class="-mx-3 flex flex-wrap">

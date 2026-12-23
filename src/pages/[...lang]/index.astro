@@ -125,7 +125,7 @@ const small = `${tile} flex flex-col gap-2 md:gap-4`;
 
     <!-- Contact: the one filled tile. mailto does nothing without a mail app (webmail users), so
          the click also copies the address and says so: something visible always happens. -->
-    <div class="group relative col-span-full flex flex-col gap-4 rounded-2xl bg-accent-fill p-5 text-accent-on transition-colors duration-200 hover:bg-accent-fill-hover sm:p-6 md:col-span-1">
+    <div id="contacto" class="group relative col-span-full flex flex-col gap-4 rounded-2xl bg-accent-fill p-5 text-accent-on transition-colors duration-200 hover:bg-accent-fill-hover sm:p-6 md:col-span-1">
       <h2 class="text-balance text-xl font-semibold">{t("contact.title")}</h2>
       <p class="text-pretty leading-relaxed">{t("contact.lead")}</p>
       <p class="break-words text-lg font-semibold">{user}<wbr />@{domain}</p>
