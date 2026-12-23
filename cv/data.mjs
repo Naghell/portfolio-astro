@@ -5,7 +5,7 @@
 
 export const contact = {
   name: "Renzo Luis Battaglino",
-  emails: ["renzo@battaglino.dev", "naghell.dev@gmail.com"],
+  emails: ["renzo@battaglino.dev", "renzo.luis.battaglino@gmail.com"],
   site: "battaglino.dev",
   linkedin: "linkedin.com/in/renzobxt",
   github: "github.com/Naghell",
